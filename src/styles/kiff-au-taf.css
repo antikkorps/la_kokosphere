@@ -1,0 +1,125 @@
+/*
+ * Kiff au Taf's own visual identity, from Cécile's mockup.
+ * Everything is scoped under .kiff: the build emits a single stylesheet for
+ * the whole site, so these rules must not leak outside this page.
+ * Fonts are loaded by the page itself, not by global.css.
+ */
+.kiff {
+  --kiff-cream: #fdf6ec;
+  --kiff-pink: #f7d1d3;
+  --kiff-yellow: #f6e6a3;
+  --kiff-sage: #cfe3d3;
+  --kiff-navy: #18303f;
+  --kiff-raspberry: #c8205f;
+  font-family: "Nunito", system-ui, sans-serif;
+  color: var(--kiff-navy);
+  background: var(--kiff-cream);
+}
+
+.kiff .kiff-script {
+  font-family: "Caveat Brush", cursive;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.kiff .kiff-wrap {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.kiff .kiff-section {
+  padding-block: 4rem;
+}
+
+.kiff .bg-cream { background: var(--kiff-cream); }
+.kiff .bg-pink { background: var(--kiff-pink); }
+.kiff .bg-yellow { background: var(--kiff-yellow); }
+.kiff .bg-sage { background: var(--kiff-sage); }
+.kiff .bg-navy { background: var(--kiff-navy); color: #fff; }
+
+.kiff .kiff-tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--kiff-sage);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.kiff .kiff-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.7rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 800;
+  border: 2px solid transparent;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.kiff .kiff-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgb(0 0 0 / 0.12); }
+.kiff .kiff-btn:focus-visible { outline: 3px solid var(--kiff-navy); outline-offset: 2px; }
+.kiff .kiff-btn-primary { background: var(--kiff-raspberry); color: #fff; }
+.kiff .kiff-btn-outline { border-color: var(--kiff-navy); color: var(--kiff-navy); background: #fff; }
+.kiff .kiff-btn-yellow { background: var(--kiff-yellow); color: var(--kiff-navy); }
+.kiff .kiff-btn-navy { background: var(--kiff-navy); color: #fff; }
+
+.kiff .kiff-card {
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+}
+.kiff .kiff-card-outline {
+  border: 1.5px solid var(--kiff-navy);
+}
+
+.kiff .kiff-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* The mockup's organic shape, standing in for the photo until there is one */
+.kiff .kiff-blob {
+  border-radius: 58% 42% 46% 54% / 52% 44% 56% 48%;
+}
+
+.kiff a.kiff-link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/*
+ * global.css forces Birthstone and a size on h2 with !important, inside
+ * @layer base. An unlayered !important would lose against it, so we override
+ * in the same layer, where .kiff's higher specificity wins.
+ */
+@layer base {
+  .kiff h1,
+  .kiff h2,
+  .kiff h3 {
+    font-family: "Caveat Brush", cursive !important;
+    font-weight: 400 !important;
+  }
+  .kiff h2 {
+    font-size: 2.25rem !important;
+  }
+  /* FAQ questions stay in bold Nunito, as in the mockup */
+  .kiff h3.kiff-plain {
+    font-family: "Nunito", system-ui, sans-serif !important;
+    font-weight: 800 !important;
+  }
+  @media (min-width: 768px) {
+    .kiff h2 {
+      font-size: 3rem !important;
+    }
+  }
+}
+
+/* The base heading colour (gray-900) vanishes on the navy background */
+.kiff h1,
+.kiff h2,
+.kiff h3 {
+  color: inherit;
+}

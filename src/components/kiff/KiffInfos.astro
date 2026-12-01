@@ -1,0 +1,59 @@
+---
+import { lieu, mapEmbedUrl, mapLinkUrl, plageHoraireTexte } from "../../data/kiffAuTaf.js"
+import { tarifsTexte } from "../../utils/kiffAuTafContent.js"
+import { SITE_EMAIL, SITE_PHONE } from "../../consts"
+
+interface Props {
+  pauses: { type: string; prix?: number }[]
+}
+const tarifs = tarifsTexte(Astro.props.pauses)
+const phoneHref = SITE_PHONE.replace(/\s/g, "")
+const phoneDisplay = SITE_PHONE.replace("+33 ", "0")
+---
+
+<section class="kiff-section bg-cream">
+  <div class="kiff-wrap grid gap-8 md:grid-cols-2 items-start">
+    <div class="space-y-2">
+      <h2 class="kiff-script mb-4">Infos pratiques</h2>
+      <p><strong>Lieu :</strong> {lieu.nom}, {lieu.rue}, {lieu.codePostal} {lieu.ville}</p>
+      <p><strong>Horaires :</strong> les 3 premiers jeudis du mois, {plageHoraireTexte}</p>
+      {tarifs && <p><strong>Tarifs :</strong> {tarifs}</p>}
+      <p><strong>À prévoir :</strong> rien de particulier, une tenue confortable pour le yoga</p>
+      <p>
+        <strong>Contact :</strong>
+        <a href={`tel:${phoneHref}`} class="kiff-link">{phoneDisplay}</a> ·
+        <a href={`mailto:${SITE_EMAIL}`} class="kiff-link">{SITE_EMAIL}</a>
+      </p>
+      <p>Pour toute autre question, passez par notre <a href="/contact/" class="kiff-link">page contact</a>.</p>
+    </div>
+
+    <!-- Google Maps sets cookies: the iframe is only created on click -->
+    <div class="kiff-card bg-sage aspect-[4/3] flex flex-col items-center justify-center gap-3 text-center" data-map-src={mapEmbedUrl}>
+      <div class="flex flex-col items-center gap-3" data-map-slot>
+        <button type="button" class="kiff-btn kiff-btn-navy" data-map-load>Afficher la carte</button>
+        <p class="text-xs max-w-xs">Le chargement de la carte fait appel à Google Maps, qui peut déposer des cookies.</p>
+      </div>
+      <a href={mapLinkUrl} target="_blank" rel="noopener" class="kiff-link text-sm">Ouvrir dans Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-map-load]")) {
+    button.addEventListener("click", () => {
+      const holder = button.closest<HTMLElement>("[data-map-src]")
+      const slot = button.closest<HTMLElement>("[data-map-slot]")
+      if (!holder || !slot) return
+      const iframe = document.createElement("iframe")
+      iframe.src = holder.dataset.mapSrc ?? ""
+      iframe.title = "Carte : Let’s Co Up, 10 rue du Docteur Leroy, Le Mans"
+      iframe.referrerPolicy = "no-referrer-when-downgrade"
+      iframe.className = "w-full flex-1 rounded-xl border-0"
+      // Only the button and the notice are replaced: the Google Maps link stays
+      slot.replaceWith(iframe)
+      // The clicked button is gone: without this, keyboard focus falls back to <body>
+      iframe.tabIndex = -1
+      iframe.focus()
+    })
+  }
+</script>

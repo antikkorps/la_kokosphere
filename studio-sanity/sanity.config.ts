@@ -4,7 +4,7 @@ import {structureTool} from 'sanity/structure'
 import {schemaTypes} from './schemaTypes'
 
 // Types affichés comme document unique (pas de liste, pas de bouton "créer")
-const SINGLETONS = ['siteSettings']
+const SINGLETONS = ['siteSettings', 'kiffAuTaf']
 
 export default defineConfig({
   name: 'default',
@@ -25,6 +25,10 @@ export default defineConfig({
               .child(
                 S.document().schemaType('siteSettings').documentId('siteSettings'),
               ),
+            S.listItem()
+              .title('Kiff au Taf')
+              .id('kiffAuTaf')
+              .child(S.document().schemaType('kiffAuTaf').documentId('kiffAuTaf')),
             S.divider(),
             ...S.documentTypeListItems().filter(
               (item) => !SINGLETONS.includes(item.getId() as string),

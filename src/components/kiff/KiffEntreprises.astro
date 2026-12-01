@@ -1,0 +1,39 @@
+---
+interface Props {
+  benefices: { titre: string; texte?: string }[]
+  formules: { titre: string; prix?: string; texte?: string }[]
+}
+const { benefices, formules } = Astro.props
+---
+
+<section id="entreprises" class="kiff-section bg-cream scroll-mt-20">
+  <div class="kiff-wrap">
+    <h2 class="kiff-script mb-3 max-w-2xl">Entreprises du Mans : une action QVCT simple à mettre en place</h2>
+    <p class="max-w-2xl mb-8">
+      Offrez à vos équipes une vraie coupure, qui prévient l’épuisement et renforce la cohésion, sans
+      bousculer l’organisation.
+    </p>
+    <ul class="grid gap-6 sm:grid-cols-2 md:grid-cols-4 mb-10">
+      {
+        benefices.map((b) => (
+          <li>
+            <p class="font-extrabold mb-1">{b.titre}</p>
+            {b.texte && <p class="text-sm">{b.texte}</p>}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="grid gap-5 md:grid-cols-3 mb-8">
+      {
+        formules.map((f) => (
+          <article class="kiff-card kiff-card-outline bg-white">
+            <h3 class="kiff-script text-3xl mb-1">{f.titre}</h3>
+            {f.prix && <p class="font-extrabold mb-3">{f.prix}</p>}
+            {f.texte && <p class="text-sm">{f.texte}</p>}
+          </article>
+        ))
+      }
+    </div>
+    <a href="/contact/" class="kiff-btn kiff-btn-primary">Demander un devis</a>
+  </div>
+</section>

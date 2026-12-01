@@ -1,0 +1,43 @@
+---
+interface Props {
+  faq: { question: string; reponse?: string }[]
+  bookingUrl: string
+}
+const { faq, bookingUrl } = Astro.props
+const external = bookingUrl.startsWith("http")
+---
+
+{faq.length > 0 && (
+<section id="faq" class="kiff-section bg-white">
+  <div class="kiff-wrap max-w-3xl">
+    <h2 class="kiff-script mb-6">Questions fréquentes</h2>
+    <div class="space-y-5">
+      {
+        faq.map(({ question, reponse }) => (
+          <div>
+            <h3 class="kiff-plain">{question}</h3>
+            {reponse && <p class="text-sm">{reponse}</p>}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+)}
+
+<section class="kiff-section bg-sage py-10">
+  <div class="kiff-wrap flex flex-wrap items-center justify-between gap-6">
+    <p class="kiff-script text-3xl md:text-4xl">Et si votre prochaine pause de midi était une vraie pause ?</p>
+    <a
+      href={bookingUrl}
+      class="kiff-btn kiff-btn-navy"
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener" : undefined}
+    >
+      Réserver ma pause
+    </a>
+  </div>
+  <p class="kiff-wrap text-xs mt-6">
+    Kiff au Taf · une initiative portée par <a href="/" class="kiff-link">La Kokosphère</a> · Le Mans
+  </p>
+</section>

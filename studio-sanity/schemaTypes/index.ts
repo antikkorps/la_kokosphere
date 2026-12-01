@@ -2,6 +2,7 @@ import author from './author'
 import blockContent from './blockContent'
 import category from './category'
 import consentStats from './consentStats'
+import kiffAuTaf from './kiffAuTaf'
 import kokosphere from './kokosphere'
 import legalDocument from './legalDocument'
 import post from './post'
@@ -15,6 +16,7 @@ export const schemaTypes = [
   testimonial,
   kokosphere,
   siteSettings,
+  kiffAuTaf,
   legalDocument,
   author,
   category,

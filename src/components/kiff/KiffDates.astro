@@ -1,0 +1,73 @@
+---
+import { pauseCourt, plageHoraire } from "../../data/kiffAuTaf.js"
+
+interface Session {
+  pause: string
+  label: string
+  startDate: string
+  endDate: string
+}
+interface Props {
+  sessions: Session[]
+  eventbriteUrl?: string | null
+  placesParPause?: number | null
+}
+const { sessions, eventbriteUrl, placesParPause } = Astro.props
+// The build ships every upcoming date; the browser only shows three
+const VISIBLES = 3
+---
+
+<section id="dates" class="kiff-section bg-navy scroll-mt-20">
+  <div class="kiff-wrap">
+    <h2 class="kiff-script mb-8">Prochaines dates</h2>
+    <ul class="grid gap-4 md:grid-cols-3 mb-8" data-kiff-dates data-visibles={VISIBLES}>
+      {
+        sessions.map((s, i) => (
+          <li class="kiff-card border border-[var(--kiff-yellow)] py-4" data-end={s.endDate} hidden={i >= VISIBLES}>
+            <time datetime={s.startDate} class="block font-extrabold text-lg">
+              {s.label}
+            </time>
+            <span>
+              {pauseCourt(s.pause)} · {plageHoraire}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mb-8" data-kiff-dates-vide hidden={sessions.length > 0}>
+      Les prochaines dates seront annoncées très bientôt.
+    </p>
+    <div class="flex flex-wrap items-center gap-4 text-sm">
+      {
+        eventbriteUrl ? (
+          <a href={eventbriteUrl} target="_blank" rel="noopener" class="kiff-btn kiff-btn-yellow">
+            Réserver sur Eventbrite
+          </a>
+        ) : (
+          <a href="/contact/" class="kiff-btn kiff-btn-yellow">
+            Réserver ma place
+          </a>
+        )
+      }
+      <p>
+        {placesParPause > 0 && <>Places limitées à {placesParPause} personnes par pause. </>}
+        {eventbriteUrl ? "Toutes les dates sont sur notre page Eventbrite." : "Places limitées : pensez à réserver."}
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { visibleDates } from "../../utils/kiffAuTafVisibility.js"
+
+  // The site is only rebuilt when something is published in Sanity: without
+  // this, a finished session would stay listed until Cécile's next edit.
+  const list = document.querySelector<HTMLElement>("[data-kiff-dates]")
+  if (list) {
+    const items = [...list.querySelectorAll<HTMLElement>("[data-end]")]
+    const fates = visibleDates(items.map((li) => li.dataset.end ?? ""), Date.now(), Number(list.dataset.visibles))
+    items.forEach((li, i) => (fates[i] === "remove" ? li.remove() : (li.hidden = fates[i] === "hide")))
+    const empty = document.querySelector<HTMLElement>("[data-kiff-dates-vide]")
+    if (empty) empty.hidden = fates.includes("show")
+  }
+</script>

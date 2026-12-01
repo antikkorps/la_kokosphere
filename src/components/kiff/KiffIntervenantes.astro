@@ -1,0 +1,51 @@
+---
+interface Props {
+  intervenantes: { nom: string; discipline?: string; bio?: string; photo?: string }[]
+}
+const { intervenantes } = Astro.props
+// Coloured disc while there is no photo yet
+const COULEURS = ["sage", "cream", "yellow"]
+
+const initiales = (nom: string) =>
+  nom
+    .split(" ")
+    .filter((mot) => /^[A-ZÉ]/.test(mot))
+    .map((mot) => mot[0])
+    .join("")
+---
+
+<section class="kiff-section bg-pink">
+  <div class="kiff-wrap">
+    <h2 class="kiff-script mb-10">Les intervenantes</h2>
+    <div class="grid gap-8 md:grid-cols-3">
+      {
+        intervenantes.map((p, i) => (
+          <article>
+            {p.photo ? (
+              <img
+                src={p.photo}
+                alt={[p.nom, p.discipline?.toLowerCase(), "Kiff au Taf"].filter(Boolean).join(", ")}
+                width="160"
+                height="160"
+                loading="lazy"
+                decoding="async"
+                class="w-20 h-20 rounded-full object-cover mb-4"
+              />
+            ) : (
+              <div
+                class={`w-20 h-20 rounded-full bg-${COULEURS[i % COULEURS.length]} mb-4 flex items-center justify-center font-extrabold`}
+                aria-hidden="true"
+              >
+                {initiales(p.nom)}
+              </div>
+            )}
+            <h3 class="kiff-script text-3xl mb-2">
+              {[p.nom, p.discipline].filter(Boolean).join(" · ")}
+            </h3>
+            {p.bio && <p class="text-sm">{p.bio}</p>}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

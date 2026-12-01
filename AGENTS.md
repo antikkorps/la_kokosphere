@@ -17,6 +17,7 @@ npm run dev:all      # Dev Astro + Studio (concurrently)
 npm run build        # Build Astro
 npm test             # Tests SEO sur le build (build préalable requis)
 npm run test:ci      # Build puis tests, comme en CI
+npm run kiff:seed    # Crée le document Sanity « Kiff au Taf » (une fois, SANITY_TOKEN requis)
 ```
 
 ### Tests

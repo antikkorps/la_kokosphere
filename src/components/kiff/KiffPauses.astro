@@ -1,0 +1,58 @@
+---
+import { PAUSE_LINKS } from "../../data/kiffAuTaf.js"
+
+interface Pause {
+  type: string
+  rang?: string
+  prix?: number
+  titre: string
+  texte?: string
+}
+interface Props {
+  content: {
+    introConstat?: string
+    introReponse?: string
+    introAccroche?: string
+    pauses: Pause[]
+  }
+}
+const { introConstat, introReponse, introAccroche, pauses } = Astro.props.content
+// One colour per card, in the mockup's order
+const COULEURS = ["sage", "pink", "yellow"]
+const etiquette = (p: Pause) => [p.rang, typeof p.prix === "number" && `${p.prix} €`].filter(Boolean).join(" · ")
+---
+
+<section class="kiff-section bg-yellow">
+  <div class="kiff-wrap grid gap-8 md:grid-cols-2">
+    <div>
+      <h2 class="kiff-script mb-4">Une vraie pause, sur un temps déjà là</h2>
+      {introConstat && <p>{introConstat}</p>}
+    </div>
+    <div class="space-y-4">
+      {introReponse && <p>{introReponse}</p>}
+      {introAccroche && <p class="font-bold">{introAccroche}</p>}
+    </div>
+  </div>
+</section>
+
+<section class="kiff-section bg-cream">
+  <div class="kiff-wrap">
+    <h2 class="kiff-script mb-8">Trois pauses, trois façons de souffler</h2>
+    <div class="grid gap-5 md:grid-cols-3">
+      {
+        pauses.map((pause, i) => (
+          <article class={`kiff-card bg-${COULEURS[i % COULEURS.length]}`}>
+            <p class="kiff-label mb-3">{etiquette(pause)}</p>
+            <h3 class="kiff-script text-3xl mb-3">{pause.titre}</h3>
+            {pause.texte && <p>{pause.texte}</p>}
+            {PAUSE_LINKS[pause.type] && (
+              <a href={PAUSE_LINKS[pause.type].href} class="kiff-link inline-block mt-3 text-sm font-bold">
+                {PAUSE_LINKS[pause.type].texte}
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

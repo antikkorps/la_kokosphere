@@ -79,6 +79,7 @@ export const ROUTES = [
   "gerer-cookies",
   "testimonials",
   "admin",
+  "kiff-au-taf-pause-midi-le-mans",
 ]
 
 /** Liens internes d'une page pointant vers une route, ancres et requêtes exclues. */

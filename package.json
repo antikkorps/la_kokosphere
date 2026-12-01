@@ -12,7 +12,8 @@
     "dev:all": "concurrently \"npm run dev\" \"npm run studio\"",
     "studio": "cd studio-sanity && npm run dev",
     "studio:build": "cd studio-sanity && npm run build",
-    "studio:deploy": "cd studio-sanity && npm run deploy"
+    "studio:deploy": "cd studio-sanity && npm run deploy",
+    "kiff:seed": "node scripts/seed-kiff-au-taf.js"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.0.0",

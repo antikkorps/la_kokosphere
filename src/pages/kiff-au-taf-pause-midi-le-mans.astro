@@ -1,0 +1,72 @@
+---
+import KiffDates from "../components/kiff/KiffDates.astro"
+import KiffEntreprises from "../components/kiff/KiffEntreprises.astro"
+import KiffFaq from "../components/kiff/KiffFaq.astro"
+import KiffHero from "../components/kiff/KiffHero.astro"
+import KiffInfos from "../components/kiff/KiffInfos.astro"
+import KiffIntervenantes from "../components/kiff/KiffIntervenantes.astro"
+import KiffPauses from "../components/kiff/KiffPauses.astro"
+import { PAGE_PATH } from "../data/kiffAuTaf.js"
+import { defaults } from "../data/kiffAuTafDefaults.js"
+import BaseLayout from "../layouts/BaseLayout.astro"
+import { getKiffAuTaf } from "../lib/kiffAuTaf.js"
+import { getSanityImageUrl } from "../lib/sanity"
+import "../styles/kiff-au-taf.css"
+import { mergeContent, sanityImageParams, sessionsFor } from "../utils/kiffAuTafContent.js"
+import { eventSchema, faqSchema } from "../utils/kiffAuTafSchemas.js"
+
+const doc = await getKiffAuTaf()
+const portraitUrl = (photo) =>
+  [getSanityImageUrl(photo.asset._ref, 320, 320), sanityImageParams(photo)].filter(Boolean).join("&")
+const content = mergeContent(defaults, doc, portraitUrl)
+const sessions = sessionsFor(doc)
+
+const pageUrl = new URL(PAGE_PATH, Astro.site).href
+const bookingUrl = content.eventbriteUrl ?? "/contact/"
+const absoluteBookingUrl = new URL(bookingUrl, Astro.site).href
+// A question without an answer is neither shown nor declared to Google
+const faq = content.faq.filter((q) => q.question && q.reponse)
+const pauseOf = (type) => content.pauses.find((p) => p.type === type)
+
+const schemas = [
+  ...sessions.map((s) => eventSchema(s, pauseOf(s.pause), pageUrl, absoluteBookingUrl)),
+  ...(faq.length ? [faqSchema(faq)] : []),
+]
+---
+
+<BaseLayout
+  title="Kiff au Taf : yoga, hypnose, coaching le midi au Mans"
+  description="Une heure pour souffler sur votre pause de midi au Mans : yoga, hypnose et coaching, 3 jeudis par mois chez Let’s Co Up. Pour salariés et entreprises."
+>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Nunito:wght@400;700;800&display=swap"
+    />
+    {
+      schemas.map((schema) => (
+        // Edited text containing </script> must not be able to close the tag
+        <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />
+      ))
+    }
+  </Fragment>
+
+  <div class="kiff">
+    <KiffHero
+      title="Kiff au Taf : yoga, hypnose et coaching sur votre pause de midi, au Mans"
+      intro={content.heroIntro}
+      pauses={content.pauses}
+    />
+    <KiffPauses content={content} />
+    <KiffDates
+      sessions={sessions}
+      eventbriteUrl={content.eventbriteUrl}
+      placesParPause={content.placesParPause}
+    />
+    <KiffEntreprises benefices={content.benefices} formules={content.formules} />
+    {content.intervenantes.length > 0 && <KiffIntervenantes intervenantes={content.intervenantes} />}
+    <KiffInfos pauses={content.pauses} />
+    <KiffFaq faq={faq} bookingUrl={bookingUrl} />
+  </div>
+</BaseLayout>

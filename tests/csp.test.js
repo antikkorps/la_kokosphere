@@ -54,6 +54,8 @@ function pageLoads(page) {
     ...all("iframe[src]", "src").map((url) => ["frame-src", url]),
     // Le widget Calendly crée son iframe à partir de cet attribut.
     ...all(".calendly-inline-widget[data-url]", "data-url").map((url) => ["frame-src", url]),
+    // Click-to-load maps create their iframe from this attribute.
+    ...all("[data-map-src]", "data-map-src").map((url) => ["frame-src", url]),
   ].map(([directive, url]) => ({ directive, url, where: page.url }))
 }
 
